@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: quaraci-tiktok-shop-app
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TIKTOK_TARGET_IDC
+        value: alisg
+      - key: TIKTOK_REDIRECT_URI
+        sync: false
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+

@@ -1,0 +1,16 @@
+{
+  "name": "quaraci-tiktok-shop-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend OAuth callback for Quaraci TikTok Shop partner app.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

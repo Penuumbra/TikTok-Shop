@@ -1,0 +1,238 @@
+PASSO A PASSO - DEPLOY DO APP QUARACI TIKTOK SHOP NO RENDER
+Data: 2026-05-13
+
+OBJETIVO
+Publicar o backend do app parceiro para obter uma URL HTTPS publica.
+Essa URL sera usada como URL de redirecionamento no TikTok Partner Center.
+
+============================================================
+1. REPOSITORIO GIT
+============================================================
+
+Suba para o GitHub a pasta:
+
+quaraci-tiktok-shop-app
+
+Arquivos importantes que devem ir para o repositorio:
+
+- package.json
+- render.yaml
+- src/server.js
+- README.md
+- .env.example
+- .gitignore
+
+Nao subir arquivo .env.
+Nao colocar client_secret no GitHub.
+
+============================================================
+2. CRIAR WEB SERVICE NO RENDER
+============================================================
+
+No Render:
+
+1. Clique em "New".
+2. Clique em "Web Service".
+3. Escolha "Build and deploy from a Git repository".
+4. Conecte o GitHub se ainda nao estiver conectado.
+5. Selecione o repositorio onde voce subiu o projeto.
+
+Se o repositorio tiver varias pastas, procure o campo:
+
+Root Directory
+
+Coloque:
+
+quaraci-tiktok-shop-app
+
+Se o repositorio tiver somente os arquivos do app na raiz, deixe Root Directory vazio.
+
+============================================================
+3. CONFIGURACOES PRINCIPAIS DO RENDER
+============================================================
+
+Name:
+quaraci-tiktok-shop-app
+
+Region:
+Escolha a regiao padrao recomendada pelo Render.
+
+Branch:
+main
+
+Runtime:
+Node
+
+Build Command:
+npm install
+
+Start Command:
+npm start
+
+Instance Type:
+Free, para teste inicial.
+
+Health Check Path:
+/health
+
+============================================================
+4. VARIAVEIS DE AMBIENTE NO RENDER
+============================================================
+
+No Render, abra:
+
+Environment
+
+Adicione estas variaveis:
+
+NODE_ENV
+production
+
+TIKTOK_TARGET_IDC
+alisg
+
+TIKTOK_REDIRECT_URI
+https://SEU-SERVICO.onrender.com/api/tiktok/oauth/callback
+
+TIKTOK_CLIENT_KEY
+deixe vazio por enquanto, ou preencha quando o TikTok fornecer
+
+TIKTOK_CLIENT_SECRET
+deixe vazio por enquanto, ou preencha quando o TikTok fornecer
+
+IMPORTANTE:
+Depois que o Render criar o dominio real, substitua:
+
+https://SEU-SERVICO.onrender.com
+
+pelo dominio que o Render mostrar.
+
+Exemplo:
+
+https://quaraci-tiktok-shop-app.onrender.com/api/tiktok/oauth/callback
+
+============================================================
+5. DEPLOY
+============================================================
+
+Clique em:
+
+Create Web Service
+
+Aguarde o deploy terminar.
+
+Quando aparecer "Live" ou "Deploy succeeded", copie a URL publica do Render.
+
+Exemplo:
+
+https://quaraci-tiktok-shop-app.onrender.com
+
+============================================================
+6. TESTAR SE O BACKEND ESTA ONLINE
+============================================================
+
+Abra no navegador:
+
+https://SEU-SERVICO.onrender.com/health
+
+Resposta esperada:
+
+{
+  "ok": true,
+  "service": "quaraci-tiktok-shop-app",
+  "now": "..."
+}
+
+Depois teste:
+
+https://SEU-SERVICO.onrender.com/api/tiktok/oauth/callback
+
+Sem parametros, ele deve responder erro controlado dizendo que nao recebeu code/merchant.
+Isso e normal.
+
+============================================================
+7. URL QUE DEVE IR NO TIKTOK PARTNER CENTER
+============================================================
+
+No TikTok Partner Center, no campo:
+
+Redirect URL
+Redirect URI
+Callback URL
+Authorization Redirect URL
+
+Cole:
+
+https://SEU-SERVICO.onrender.com/api/tiktok/oauth/callback
+
+Exemplo:
+
+https://quaraci-tiktok-shop-app.onrender.com/api/tiktok/oauth/callback
+
+Use exatamente a mesma URL tambem na variavel de ambiente do Render:
+
+TIKTOK_REDIRECT_URI
+
+============================================================
+8. O QUE NAO COLOCAR
+============================================================
+
+Nao colocar:
+
+http://localhost:8787/api/tiktok/oauth/callback
+
+Nao colocar:
+
+C:\Users\...
+
+Nao colocar link de arquivo local.
+
+Nao colocar URL temporaria como solucao definitiva.
+
+Nao colocar client_secret no frontend, README publico ou GitHub.
+
+============================================================
+9. DEPOIS QUE O TIKTOK FORNECER CREDENCIAIS
+============================================================
+
+Quando o TikTok fornecer:
+
+- Client Key
+- Client Secret
+
+Volte no Render:
+
+1. Abra o Web Service.
+2. Va em Environment.
+3. Preencha:
+
+TIKTOK_CLIENT_KEY
+TIKTOK_CLIENT_SECRET
+
+4. Clique em Save.
+5. Aguarde o redeploy.
+
+============================================================
+10. RESUMO DO QUE COPIAR
+============================================================
+
+Build Command:
+npm install
+
+Start Command:
+npm start
+
+Health Check Path:
+/health
+
+Environment Variables:
+
+NODE_ENV=production
+TIKTOK_TARGET_IDC=alisg
+TIKTOK_REDIRECT_URI=https://SEU-SERVICO.onrender.com/api/tiktok/oauth/callback
+TIKTOK_CLIENT_KEY=
+TIKTOK_CLIENT_SECRET=
+
+Redirect URL no TikTok:
+https://SEU-SERVICO.onrender.com/api/tiktok/oauth/callback
+
